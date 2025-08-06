@@ -1,0 +1,17 @@
+services:
+  go2rtc:
+    image: alexxit/go2rtc
+    network_mode: host # important for WebRTC, HomeKit, UDP cameras - ENABLED for Android compatibility
+    privileged: true # only for FFmpeg hardware transcoding
+    restart: unless-stopped # autorestart on fail or config change from WebUI
+    # Note: ports are not needed when using network_mode: host
+    # The container will use the host's network directly for better WebRTC connectivity
+    environment:
+      - TZ=Atlantic/Bermuda # timezone in logs
+      - PULSE_SERVER=unix:/tmp/pulseaudio.socket
+      # WebRTC configuration for better Android compatibility
+      - GO2RTC_WEBRTC_LISTEN=:8555
+      - GO2RTC_ICE_SERVERS=stun:stun.l.google.com:19302
+    volumes:
+      - "./config:/config" # folder for go2rtc.yaml file (edit from WebUI)
+      - "/run/user/1000/pulse/native:/tmp/pulseaudio.socket" # PulseAudio socket

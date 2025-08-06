@@ -1,0 +1,33 @@
+api:
+  listen: 0.0.0.0:1984
+ffmpeg:
+  bin: ffmpeg
+  volume: -af "volume=5"
+log:
+  format: color
+  level: debug
+  output: stdout
+  time: UNIXMS
+rtsp:
+  default_query: audio
+  listen: :8554
+srtp:
+  listen: :8443
+streams:
+  Test: 
+    - ffmpeg:https://stream.radioparadise.com/aac-320#audio=opus
+    - ffmpeg:https://stream.radioparadise.com/aac-320#audio=pcmu  # fallback for Android
+webrtc:
+  listen: 0.0.0.0:8555/tcp
+  # ICE configuration for better Android compatibility
+  ice_servers:
+    - urls: [stun:stun.l.google.com:19302]
+    - urls: [stun:stun1.l.google.com:19302]
+  # UDP port range for media (should match docker-compose ports)
+  udp_min: 50000
+  udp_max: 50100
+  # Force audio codecs that work better with Android
+  audio_codecs: [opus, pcmu, pcma]
+  # Additional candidates for better connectivity
+  candidates:
+    - 0.0.0.0:8555
