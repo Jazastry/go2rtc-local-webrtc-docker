@@ -14,9 +14,13 @@ rtsp:
 srtp:
   listen: :8443
 streams:
-  Test: 
+  Test:
     - ffmpeg:https://stream.radioparadise.com/aac-320#audio=opus
-    - ffmpeg:https://stream.radioparadise.com/aac-320#audio=pcmu  # fallback for Android
+    - ffmpeg:https://stream.radioparadise.com/aac-320#audio=pcmu
+    - ffmpeg:https://stream.radioparadise.com/aac-320#audio=aac # fallback for mp4
+  # Bulgarian:
+  #   - exec:ffmpeg -hide_banner -v error -f alsa -i default -c:a libopus -ar 48000 -rtsp_transport tcp -f rtsp {output}
+  #   - exec:ffmpeg -hide_banner -v error -f alsa -i default -c:a aac -ar 48000 -rtsp_transport tcp -f rtsp {output}
 webrtc:
   listen: 0.0.0.0:8555/tcp
   # ICE configuration for better Android compatibility
